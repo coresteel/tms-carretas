@@ -468,6 +468,10 @@ revoke all on function public.pdv_brl(numeric), public.pdv_exige(uuid), public.p
   public.pdv_fechar_caixa(uuid, numeric), public.pdv_vender(uuid, jsonb, jsonb, uuid, numeric),
   public.pdv_cancelar_venda(uuid, text), public.pdv_receber_fiado(uuid, uuid, numeric, text), public.pdv_clientes(uuid)
   from public, anon;
+-- No Supabase as funções novas já nascem liberadas para 'authenticated': as internas
+-- (saldo e resumo sem checagem de empresa) ficam só para uso dentro das outras funções.
+revoke all on function public.pdv_brl(numeric), public.pdv_exige(uuid), public.pdv_saldo(uuid), public.pdv_resumo(uuid), public.pdv_fin_confere()
+  from authenticated;
 grant execute on function public.pdv_fracionado(text) to authenticated;
 grant execute on function public.pdv_caixa_atual(uuid), public.pdv_abrir_caixa(uuid, numeric), public.pdv_movimento(uuid, text, numeric, text),
   public.pdv_fechar_caixa(uuid, numeric), public.pdv_vender(uuid, jsonb, jsonb, uuid, numeric),
