@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#0C3446">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KE Vendas">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<title>Vendas / PDV · Plataforma KE</title>
+<link rel="stylesheet" href="../cotacoes/cotacoes.css">
+<link rel="stylesheet" href="pdv.css">
+<script defer src="../../vendor/supabase.js"></script>
+<script defer src="../../config.js"></script>
+<script defer src="../../core/plataforma.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">🛒</div>
+    <div><strong>Vendas / PDV</strong><small id="subtitulo">Caixa do balcão</small></div>
+  </div>
+  <span class="cx-selo" id="seloCaixa" hidden></span>
+  <button class="tb-btn" data-act="atualizar" title="Atualizar">⟳<span class="lbl"> Atualizar</span></button>
+</header>
+
+<nav class="abas" id="abas">
+  <button data-aba="vender" class="on">🛒 Vender</button>
+  <button data-aba="produtos">📦 Produtos</button>
+  <button data-aba="caixa">💵 Caixa</button>
+  <button data-aba="clientes">📒 Clientes e fiado</button>
+  <button data-aba="vendas">🧾 Vendas</button>
+</nav>
+
+<main id="conteudo"><div class="carregando">Carregando…</div></main>
+
+<div class="pdv-barra" id="barraCarrinho" hidden>
+  <button class="btn pri" data-act="verCarrinho"><span id="bQtd">0 itens</span><b id="bTotal">R$ 0,00</b></button>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script defer src="pdv.js"></script>
+</body>
+</html>
