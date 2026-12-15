@@ -52,13 +52,13 @@ create policy "pdv: equipe usa produtos" on public.loj_produtos for all to authe
 
 -- Valor em reais para mensagens (1234.5 → 1234,50), sem depender do idioma do servidor
 create or replace function public.pdv_brl(p numeric)
-returns text language sql immutable as $$
+returns text language sql immutable set search_path = '' as $$
   select replace(to_char(coalesce(p, 0), 'FM999999990.00'), '.', ',')
 $$;
 
 -- Unidades vendidas com casas decimais
 create or replace function public.pdv_fracionado(p_unidade text)
-returns boolean language sql immutable as $$
+returns boolean language sql immutable set search_path = '' as $$
   select lower(btrim(coalesce(p_unidade, ''))) in ('kg','g','l','lt','litro','m','metro','m2','m²','m3','m³')
 $$;
 
