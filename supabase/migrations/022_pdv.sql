@@ -186,7 +186,10 @@ grant select on public.pdv_caixas, public.pdv_movimentos, public.pdv_vendas, pub
 create or replace function public.pdv_exige(p_empresa uuid)
 returns void language plpgsql stable security definer set search_path = public as $$
 begin
-  if not public.core_modulo_liberado(p_empresa, 'pdv') then
+  -- membro da empresa com o módulo ligado, ou o administrador da plataforma (como nos outros módulos)
+  if not (public.core_modulo_liberado(p_empresa, 'pdv')
+          or (public.core_e_admin() and exists (select 1 from public.core_empresa_modulos em
+                where em.empresa_id = p_empresa and em.modulo = 'pdv' and em.ativo))) then
     raise exception 'O sistema de vendas não está liberado para esta empresa.' using errcode = 'P0001';
   end if;
 end $$;
