@@ -1,7 +1,7 @@
 # Plataforma KE
 
 Todos os sistemas da empresa em um só lugar, com um login só e um banco de dados só (Supabase).
-Hoje tem: **Orçamentos**, **Carreta** (TMS), **Cotações**, **Romaneios**, **Loja / Site** e **Clientes**. Cada sistema novo entra como um módulo.
+Hoje tem: **Orçamentos**, **Carreta** (TMS), **Cotações**, **Romaneios**, **Loja / Site**, **Vendas / PDV** e **Clientes**. Cada sistema novo entra como um módulo.
 
 - Instalável no celular (Android e iPhone) como aplicativo.
 - Cada empresa (cada cliente seu) só enxerga os próprios dados: a separação é feita pelo banco (RLS).
@@ -23,6 +23,7 @@ modulos/carreta/           sistema de carretas (TMS)
 modulos/cotacoes/          pesquisa de preços de material nas lojas
 modulos/romaneios/         romaneio de entrega e ordem de serviço (pedido do fornecedor → documento da empresa)
 modulos/loja/              materiais, estoque e obras do site + pedidos e orçamentos que chegam dele
+modulos/pdv/               caixa do balcão: venda, quilo, código de barras, pagamento dividido, fiado e fechamento (mesmo estoque da loja)
 site/                      página pública: o site da loja (vitrine em tempo real)
 aprovar/                   página pública: cliente aprova o orçamento
 cotar/                     página pública: loja responde a cotação

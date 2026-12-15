@@ -1,0 +1,61 @@
+/* Vendas / PDV — complementa ../cotacoes/cotacoes.css (mesmo visual dos outros módulos) */
+.cx-selo{font-size:12px;font-weight:800;border-radius:999px;padding:6px 10px;white-space:nowrap;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.cx-selo.aberto{background:#1e8a50;border-color:#1e8a50}
+.cx-selo.fechado{background:#c62828;border-color:#c62828}
+
+.pdv-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.pdv-cart{position:sticky;top:160px}
+.busca{display:flex;gap:8px}
+.busca input{flex:1;font-size:16px}
+.aviso{background:var(--orange-soft);color:var(--orange-ink);border-radius:12px;padding:11px 13px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aviso .btn{margin-left:auto}
+
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px;position:relative}
+.prod:hover:not(:disabled){border-color:var(--orange)}
+.prod:disabled{opacity:.5;cursor:not-allowed}
+.prod.sel{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,106,0,.18)}
+.prod b{color:var(--navy);font-size:14.5px;line-height:1.25;padding-right:34px}
+.prod small{color:var(--muted);font-size:12px}
+.prod .preco{margin-top:auto;font-weight:800;color:var(--ink);font-size:16px}
+.prod .preco span{font-size:12px;color:var(--muted);font-weight:600}
+.prod .qt{position:absolute;top:10px;right:10px;min-width:28px;height:28px;padding:0 7px;border-radius:9px;background:var(--orange);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.wh{color:#b26a00;font-size:11.5px;font-weight:700}
+
+.item{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .info{flex:1;min-width:0}
+.item .info b{display:block;font-size:14px;color:var(--ink)}
+.item .info small{color:var(--muted);font-size:12px}
+.qtd{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qtd button{width:34px;height:34px;border:none;background:var(--card);font-size:17px;color:var(--navy)}
+.qtd b{min-width:30px;text-align:center;font-size:14px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 4px;font-weight:800;color:var(--navy)}
+.total b{font-size:24px}
+
+.formas{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 10px}
+.formas button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 6px;font-weight:700;color:var(--navy);font-size:14px}
+.formas button.on{background:var(--navy);color:var(--card);border-color:var(--navy)}
+.pags .linha{padding:7px 0}
+.falta{display:flex;justify-content:space-between;font-weight:800;padding:8px 0;color:var(--orange-ink)}
+.falta.ok{color:var(--ok)}
+.troco{font-weight:800;color:var(--ok);white-space:nowrap}
+.inline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:8px}
+.rapidos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cupom{background:var(--field);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.cupom .linha{padding:5px 0;border-bottom:none}
+.saldo{font-weight:800;white-space:nowrap}
+.saldo.deve{color:var(--orange-ink)}
+.saldo.credito{color:var(--ok)}
+.dif.neg{color:var(--danger)}.dif.pos{color:var(--ok)}
+video.cam{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover}
+
+.pdv-barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none}
+.pdv-barra .btn{width:100%;justify-content:space-between;padding:14px 18px;font-size:16px}
+
+@media (max-width:860px){
+  .pdv-layout{grid-template-columns:1fr}
+  .pdv-cart{display:none}
+  .pdv-barra:not([hidden]){display:block}
+  main{padding-bottom:90px}
+  .prods{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
